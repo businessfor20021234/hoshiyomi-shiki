@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料鑑定フォーム | 2027年 統合鑑定</title>
+<style>
+  :root{
+    --ink:#1c2438;
+    --muted:#6b7280;
+    --line:#e5e1ea;
+    --green:#06c755;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:#fdfcfa;color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.9;font-size:14px;
+  }
+  .hero{
+    background:linear-gradient(160deg,#e9e6f7 0%,#f7e8ef 100%);
+    padding:56px 24px 44px;text-align:center;
+  }
+  .label{font-size:11px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;}
+  .hero h1{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-size:24px;letter-spacing:.06em;margin-bottom:14px;
+  }
+  .hero p{font-size:13px;color:#4b5563;line-height:2.1;}
+  .wrap{max-width:480px;margin:0 auto;padding:36px 24px 64px;}
+  .field{margin-bottom:26px;}
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:8px;}
+  label .req{color:#c0392b;font-weight:400;font-size:12px;margin-left:4px;}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7;}
+  input[type="text"],input[type="date"],input[type="time"],select,textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);
+  }
+  textarea{min-height:96px;resize:vertical;}
+  .check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;}
+  .check input{width:17px;height:17px;}
+  .submit{
+    display:block;width:100%;background:var(--green);color:#fff;border:none;
+    font-weight:700;font-size:16px;padding:16px;border-radius:999px;cursor:pointer;
+    margin-top:36px;font-family:inherit;
+  }
+  .privacy{font-size:11px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.8;}
+  #thanks{display:none;text-align:center;padding:20px 0 8px;}
+  #thanks h2{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    font-size:20px;margin-bottom:16px;
+  }
+  #thanks p{font-size:13px;color:#4b5563;line-height:2.1;}
+  footer{text-align:center;padding:0 0 40px;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <p class="label">Personal Reading Form</p>
+    <h1>無料鑑定フォーム</h1>
+    <p>7つの占術で、あなたの2027年の設計図を読み解きます。<br>以下の情報をご入力ください。</p>
+  </div>
+
+  <div class="wrap">
+    <!-- ▼ 送信先URL（Formspree等）を action に設定してください -->
+    <form id="reading-form" action="" method="POST">
+
+      <div class="field">
+        <label>呼び名<span class="req">*必須</span></label>
+        <input type="text" name="nickname" required placeholder="例：あや">
+      </div>
+
+      <div class="field">
+        <label>生年月日<span class="req">*必須</span></label>
+        <input type="date" name="birthdate" required>
+      </div>
+
+      <div class="field">
+        <label>出生時間<span class="req">*必須</span></label>
+        <input type="time" name="birthtime" id="birthtime">
+        <p class="hint">※ 24時間表記でご入力ください（例：午後3時5分 → 15:05）</p>
+        <div class="check">
+          <input type="checkbox" id="birthtime-unknown" name="birthtime_unknown" value="わからない">
+          <label for="birthtime-unknown" style="font-weight:400;margin:0;">わからない</label>
+        </div>
+        <p class="hint">※ わからない場合は正午（12:00）で計算いたします</p>
+      </div>
+
+      <div class="field">
+        <label>出生地<span class="req">*必須</span></label>
+        <select name="birthplace" required>
+          <option value="">選択してください</option>
+          <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option>
+          <option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option>
+          <option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+          <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+          <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option>
+          <option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option>
+          <option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option>
+          <option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+          <option>海外</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>2027年に一番気になっているテーマ<span class="req">*必須</span></label>
+        <select name="theme" required>
+          <option value="">選択してください</option>
+          <option>金運</option>
+          <option>恋愛運</option>
+          <option>仕事運</option>
+          <option>一年間の総合運</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>今一番気になっていること<span class="req">*必須</span></label>
+        <textarea name="concern" required placeholder="今、一番気になっていることを教えてください"></textarea>
+      </div>
+
+      <div class="field">
+        <label>うまくいっていない理由（あなたの仮説）<span class="req">*必須</span></label>
+        <textarea name="hypothesis" required placeholder="なぜうまくいっていないと感じますか？ご自身の考えで大丈夫です"></textarea>
+      </div>
+
+      <div class="field">
+        <label>この鑑定で知りたいこと<span class="req">*必須</span></label>
+        <textarea name="want_to_know" required placeholder="この鑑定で一番知りたいことを教えてください"></textarea>
+      </div>
+
+      <button type="submit" class="submit">鑑定を申し込む</button>
+      <p class="privacy">ご入力いただいた情報は、鑑定結果のお届け以外の目的には使用いたしません。</p>
+    </form>
+
+    <div id="thanks">
+      <h2>お申し込みありがとうございます</h2>
+      <p>鑑定結果はLINEでお届けします。<br>少々お待ちください。</p>
+    </div>
+  </div>
+
+  <footer>INTEGRATED DIVINATION 2027</footer>
+
+<script>
+  var unknownBox = document.getElementById("birthtime-unknown");
+  var timeInput = document.getElementById("birthtime");
+  unknownBox.addEventListener("change", function(){
+    timeInput.disabled = unknownBox.checked;
+    if(unknownBox.checked){ timeInput.value = ""; }
+  });
+
+  document.getElementById("reading-form").addEventListener("submit", function(e){
+    var form = e.target;
+    if(!form.getAttribute("action")){
+      // 送信先URLが未設定の間は、完了画面の表示のみ行います
+      e.preventDefault();
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      window.scrollTo(0, 0);
+    }
+  });
+</script>
+</body>
+</html>
