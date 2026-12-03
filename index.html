@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年 統合鑑定 | 7つの統計学が映し出す、あなたの2027年の設計図</title>
+<style>
+  :root{
+    --bg-dark:#0f1626;
+    --bg-card:#172136;
+    --text-main:#f4f1ea;
+    --text-muted:#b8c0d0;
+    --gold:#c9a96e;
+    --gold-light:#e5cfa3;
+    --border:rgba(201,169,110,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg-dark);
+    color:var(--text-main);
+    font-family:"Noto Sans JP",sans-serif;
+    line-height:1.7;
+    padding:36px 16px 96px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  .eyebrow{
+    text-align:center;letter-spacing:.35em;font-size:11px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    text-align:center;font-size:26px;line-height:1.5;font-weight:700;
+    margin-bottom:18px;
+  }
+  h1 .gold{color:var(--gold-light);}
+  .lead{text-align:center;color:var(--text-muted);font-size:14px;margin-bottom:24px;}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
+  .badge{
+    border:1px solid var(--border);border-radius:999px;
+    padding:6px 14px;font-size:12px;color:var(--gold-light);
+    background:rgba(201,169,110,.06);
+  }
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:#131b2e;font-weight:700;font-size:16px;
+    padding:16px 20px;border-radius:12px;margin:0 auto 10px;max-width:420px;
+  }
+  .cta-note{text-align:center;font-size:12px;color:var(--text-muted);margin-bottom:44px;}
+  section{margin-bottom:48px;}
+  .sec-eyebrow{text-align:center;letter-spacing:.3em;font-size:11px;color:var(--gold);margin-bottom:8px;}
+  h2{text-align:center;font-size:20px;margin-bottom:22px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:520px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:14px;padding:18px;
+  }
+  .card .num{color:var(--gold);font-size:12px;letter-spacing:.2em;margin-bottom:6px;}
+  .card h3{font-size:15px;margin-bottom:6px;}
+  .card p{font-size:13px;color:var(--text-muted);}
+  .steps{display:grid;gap:12px;}
+  .step{
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:14px;padding:18px;
+  }
+  .step .num{color:var(--gold);font-size:12px;letter-spacing:.2em;margin-bottom:6px;}
+  .step h3{font-size:15px;margin-bottom:6px;}
+  .step p{font-size:13px;color:var(--text-muted);}
+  .price-box{
+    background:var(--bg-card);border:1px solid var(--gold);
+    border-radius:14px;padding:24px;text-align:center;
+  }
+  .price-box .old{color:var(--text-muted);text-decoration:line-through;font-size:15px;}
+  .price-box .off{color:var(--gold-light);font-weight:700;margin:0 6px;text-decoration:none;display:inline-block;}
+  .price-box .new{font-size:34px;font-weight:700;color:var(--gold-light);}
+  .price-box p{font-size:12px;color:var(--text-muted);margin-top:10px;}
+  .chapters{margin:0 0 18px 18px;font-size:14px;color:var(--text-muted);text-align:left;}
+  .voice{margin-bottom:12px;}
+  .voice .stars{color:var(--gold);font-size:13px;margin-bottom:4px;}
+  .voice .who{font-size:12px;color:var(--text-muted);margin-top:6px;}
+  details{
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:12px;padding:14px 18px;margin-bottom:10px;
+  }
+  summary{cursor:pointer;font-size:14px;font-weight:600;}
+  details p{font-size:13px;color:var(--text-muted);margin-top:8px;}
+  footer{
+    text-align:center;font-size:12px;color:var(--text-muted);
+    border-top:1px solid var(--border);padding-top:22px;
+  }
+  footer a{color:var(--text-muted);margin:0 8px;}
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;
+    background:rgba(15,22,38,.94);border-top:1px solid var(--border);
+    padding:10px 16px;
+  }
+  .sticky .cta{margin:0 auto;max-width:520px;padding:13px 20px;}
+  .modal{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);
+    align-items:center;justify-content:center;padding:20px;z-index:50;
+  }
+  .modal.open{display:flex;}
+  .modal-inner{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+    max-width:560px;max-height:80vh;overflow:auto;padding:24px;font-size:13px;color:var(--text-muted);
+  }
+  .modal-inner h3{color:var(--text-main);margin-bottom:12px;font-size:16px;}
+  .modal-close{margin-top:16px;text-align:center;}
+  .modal-close button{
+    background:var(--gold);border:none;color:#131b2e;font-weight:700;
+    padding:10px 28px;border-radius:8px;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Integrated Divination 2027</p>
+  <h1>7つの統計学が映し出す、<br><span class="gold">あなたの2027年の設計図。</span></h1>
+  <p class="lead">生まれた日、生まれた時間、生まれた場所。すべてに刻まれた傾向と流れを統合し、2027年の運勢・金運・恋愛運・仕事運を精密に読み解きます。</p>
+
+  <div class="badges">
+    <span class="badge">6占術＋統合 多角的な統計分析</span>
+    <span class="badge">完全無料 まずは一部を鑑定</span>
+    <span class="badge">LINEでお届け 後から見返し可能</span>
+  </div>
+
+  <a class="cta js-line" href="#">LINEで無料鑑定を受ける</a>
+  <p class="cta-note">※友だち追加後、無料鑑定フォームが届きます</p>
+
+  <section>
+    <p class="sec-eyebrow">Six Themes for 2027</p>
+    <h2>2027年の鑑定で明らかになる 6つのテーマ</h2>
+    <div class="grid">
+      <div class="card"><p class="num">01</p><h3>2027年の運勢</h3><p>一年を通した全体のバイオリズムと、流れが切り替わる重要な転機。</p></div>
+      <div class="card"><p class="num">02</p><h3>来年の金運</h3><p>お金の流れ、増やすべき時期と守るべき時期。</p></div>
+      <div class="card"><p class="num">03</p><h3>来年の恋愛運</h3><p>ご縁の動き、気になる相手の心理傾向、心地よい距離感。</p></div>
+      <div class="card"><p class="num">04</p><h3>年末年始の開運</h3><p>整えておくべき行動と、運気を滞らせるNG習慣。</p></div>
+      <div class="card"><p class="num">05</p><h3>新年の仕事運</h3><p>評価が高まる流れ、決断・アクションのタイミング。</p></div>
+      <div class="card"><p class="num">06</p><h3>一年間の総合鑑定</h3><p>12ヶ月分の運気見通しと処方箋。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-eyebrow">Seven Arts</p>
+    <h2>気休めではない、7つの統計学・占術による分析</h2>
+    <div class="grid">
+      <div class="card"><p class="num">Art 01</p><h3>西洋占星術</h3><p>生まれた瞬間の星の配置から、傾向と転機を読みます。</p></div>
+      <div class="card"><p class="num">Art 02</p><h3>四柱推命</h3><p>年月日時から、運気の流れと相性を読みます。</p></div>
+      <div class="card"><p class="num">Art 03</p><h3>カバラ数秘術</h3><p>生年月日と名前の数字から、本質と使命を読みます。</p></div>
+      <div class="card"><p class="num">Art 04</p><h3>九星気学</h3><p>星の巡りから、時期と方位の流れを読みます。</p></div>
+      <div class="card"><p class="num">Art 05</p><h3>ヒューマンデザイン</h3><p>エネルギーの設計から、決断のスタイルを読みます。</p></div>
+      <div class="card"><p class="num">Art 06</p><h3>姓名判断</h3><p>名前の画数から、使命と運勢の傾向を読みます。</p></div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <p class="num">The 7th Art</p>
+      <h3>統合鑑定（クロス分析）</h3>
+      <p>6つを重ね合わせ、共通して現れる強いシグナルと矛盾する要素を統合し、単独では見えない複層的な本質と「2027年の最適解」を浮かび上がらせる。</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-eyebrow">How It Works</p>
+    <h2>無料鑑定から本鑑定までの流れ</h2>
+    <div class="steps">
+      <div class="step"><p class="num">Step 01</p><h3>LINE友だち追加</h3><p>ボタンから公式LINEを追加すると、すぐに「無料鑑定フォーム」が届きます。</p></div>
+      <div class="step"><p class="num">Step 02</p><h3>無料鑑定をお届け</h3><p>一部の占術をもとに、「2027年の基本傾向」と「年末年始の開運ポイント」をLINEへ個別にお届けします。</p></div>
+      <div class="step"><p class="num">Step 03</p><h3>ご希望の方へ完全版をご案内</h3><p>全7つの統計学を統合した完全版「2027年 統合本鑑定」を、特別価格にてご案内します。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-eyebrow">Complete Edition</p>
+    <h2>完全版「2027年 統合本鑑定書」</h2>
+    <ol class="chapters">
+      <li>2027年の全体観</li>
+      <li>あなたの本質と取扱説明書</li>
+      <li>金運・恋愛運・仕事運の精密分析</li>
+      <li>2027年の時間軸（月別の波）</li>
+      <li>年末年始＆一年間の開運処方箋</li>
+      <li>背中を押す総括メッセージ</li>
+    </ol>
+    <div class="price-box">
+      <p style="font-size:13px;color:var(--text-muted);">年末年始限定 特別ご案内</p>
+      <p><span class="old">通常 ¥5,000（税込）</span><span class="off">90% OFF</span></p>
+      <p class="new">特別価格 ¥500<span style="font-size:14px;">（税込）</span></p>
+      <p>※まずは無料鑑定をお試しいただいた後、LINEにてご希望の方へご案内いたします。<br>※予定枠に達し次第、予告なく通常価格（¥5,000）に戻ります。</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-eyebrow">Voices</p>
+    <h2>ご利用者の声</h2>
+    <div class="card voice">
+      <p class="stars">★★★★★</p>
+      <p style="font-size:14px;">統計的な分析として納得できた</p>
+      <p class="who">K.M 様（会社員）</p>
+    </div>
+    <div class="card voice">
+      <p class="stars">★★★★★</p>
+      <p style="font-size:14px;">年末年始の漠然とした不安が晴れた</p>
+      <p class="who">S.A 様（自営業）</p>
+    </div>
+    <div class="card voice">
+      <p class="stars">★★★★★</p>
+      <p style="font-size:14px;">仕事と恋愛の判断基準ができた</p>
+      <p class="who">R.T 様（専門職）</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-eyebrow">FAQ</p>
+    <h2>よくあるご質問</h2>
+    <details>
+      <summary>Q. 出生時間がわからなくても鑑定できますか？</summary>
+      <p>はい。正午12:00を基準に概算し、他の占術と照合して読み解きます。</p>
+    </details>
+    <details>
+      <summary>Q. 無料鑑定だけでも受けられますか？</summary>
+      <p>もちろんです。完全版はご希望の方のみへのご案内となり、無理な勧誘は一切いたしません。</p>
+    </details>
+    <details>
+      <summary>Q. 鑑定結果はどのくらいで届きますか？</summary>
+      <p>通常、数分〜24時間以内にお届けします。年末年始の混雑時は、少しお時間をいただく場合があります。</p>
+    </details>
+    <details>
+      <summary>Q. 鑑定書は後から見返せますか？</summary>
+      <p>LINE上でお届けするため、トーク履歴からいつでも見返せます。</p>
+    </details>
+  </section>
+
+  <section style="text-align:center;">
+    <p class="sec-eyebrow">Start Your 2027</p>
+    <h2>2027年の流れを知り、迷いのない一年を歩むために。</h2>
+    <a class="cta js-line" href="#">LINEで無料鑑定を受ける</a>
+  </section>
+
+  <footer>
+    <p>
+      <a href="#" id="open-privacy">プライバシーポリシー</a>・
+      <a href="#" id="open-tokusho">特定商取引法に基づく表記</a>
+    </p>
+    <p style="margin-top:10px;">© 2026–2027 Integrated Divination. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<div class="sticky">
+  <a class="cta js-line" href="#">LINEで2027年の無料鑑定を受ける</a>
+</div>
+
+<div class="modal" id="modal-privacy">
+  <div class="modal-inner">
+    <h3>プライバシーポリシー</h3>
+    <p>当サービスでは、鑑定に必要な範囲で個人情報をお預かりし、鑑定結果のお届け以外の目的には使用いたしません。第三者への提供は、法令に基づく場合を除き行いません。</p>
+    <div class="modal-close"><button data-close>閉じる</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-tokusho">
+  <div class="modal-inner">
+    <h3>特定商取引法に基づく表記</h3>
+    <p>販売事業者・運営責任者・所在地・連絡先・販売価格・支払方法・商品の引渡時期・返品条件については、ご請求いただければ遅滞なく開示いたします。</p>
+    <div class="modal-close"><button data-close>閉じる</button></div>
+  </div>
+</div>
+
+<script>
+  // ▼ 公式LINEのURLをここに設定すると、全てのCTAボタンへ一括反映されます
+  const LINE_URL = "https://line.me/R/ti/p/@example";
+  document.querySelectorAll(".js-line").forEach(function(a){ a.href = LINE_URL; });
+
+  function bindModal(openId, modalId){
+    var open = document.getElementById(openId);
+    var modal = document.getElementById(modalId);
+    if(!open || !modal) return;
+    open.addEventListener("click", function(e){ e.preventDefault(); modal.classList.add("open"); });
+    modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+    modal.querySelectorAll("[data-close]").forEach(function(b){
+      b.addEventListener("click", function(){ modal.classList.remove("open"); });
+    });
+  }
+  bindModal("open-privacy", "modal-privacy");
+  bindModal("open-tokusho", "modal-tokusho");
+</script>
+</body>
+</html>
