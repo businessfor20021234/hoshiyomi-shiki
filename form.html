@@ -63,8 +63,8 @@
   </div>
 
   <div class="wrap">
-    <!-- ▼ 送信先URL（Formspree等）を action に設定してください -->
-    <form id="reading-form" action="" method="POST">
+    <!-- ▼ 送信先：Apps Script ウェブアプリ（台帳スプレッドシートに記録） -->
+    <form id="reading-form" action="https://script.google.com/macros/s/AKfycby-TczayOfkzLS-wAs6dKkXxsokAGOEaUa1mcvO3YGqCQ2FVV2OC5k-ukvZ-eTKWu0J/exec" method="POST">
 
       <div class="field">
         <label>呼び名<span class="req">*必須</span></label>
@@ -150,14 +150,24 @@
   });
 
   document.getElementById("reading-form").addEventListener("submit", function(e){
+    e.preventDefault();
     var form = e.target;
-    if(!form.getAttribute("action")){
-      // 送信先URLが未設定の間は、完了画面の表示のみ行います
-      e.preventDefault();
+    var btn = form.querySelector(".submit");
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+    fetch(form.getAttribute("action"), {
+      method: "POST",
+      body: new FormData(form),
+      mode: "no-cors"
+    }).then(function(){
       form.style.display = "none";
       document.getElementById("thanks").style.display = "block";
       window.scrollTo(0, 0);
-    }
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "鑑定を申し込む";
+      alert("送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。");
+    });
   });
 </script>
 </body>
