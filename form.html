@@ -135,6 +135,7 @@
       </div>
 
       <button type="submit" class="submit">鑑定を申し込む</button>
+      <input type="hidden" name="line_uid" id="line-uid">
       <p class="privacy">ご入力いただいた情報は、鑑定結果のお届け以外の目的には使用いたしません。</p>
     </form>
 
@@ -147,7 +148,22 @@
 
   <footer>星詠式 — HOSHIYOMI STYLE</footer>
 
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
+  // LINEアプリ内で開かれた場合、送信者（LINEユーザーID）を自動で取得してフォームに紐付ける
+  var LIFF_ID = "2012463149-gizbx2f4";
+  if (LIFF_ID.indexOf("___") !== 0) {
+    liff.init({ liffId: LIFF_ID }).then(function(){
+      if (liff.isLoggedIn()) {
+        return liff.getProfile();
+      }
+    }).then(function(profile){
+      if (profile && profile.userId) {
+        document.getElementById("line-uid").value = profile.userId;
+      }
+    }).catch(function(){ /* LINE外やエラー時は連携なしでそのまま送信できる */ });
+  }
+
   var unknownBox = document.getElementById("birthtime-unknown");
   var timeInput = document.getElementById("birthtime");
   unknownBox.addEventListener("change", function(){
