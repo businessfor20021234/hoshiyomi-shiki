@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星詠式 2027年統合鑑定 | 招待制のご案内</title>
+<style>
+:root{
+--ink:#1c2438;
+--muted:#6b7280;
+--line:#e5e1ea;
+--green:#06c755;
+--accent:#2e7d5b;
+--gold:#b08d57;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+background:#fdfcfa;
+color:var(--ink);
+font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:2;
+font-size:14px;
+}
+body.locked{overflow:hidden;}
+.wrap{max-width:480px;margin:0 auto;padding:0 24px;}
+.label{
+text-align:center;font-size:11px;letter-spacing:.4em;
+color:var(--muted);text-transform:uppercase;margin-bottom:14px;
+}
+h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;text-align:center;}
+section{padding:64px 0 8px;}
+
+.hero{
+background:linear-gradient(160deg,#e9e6f7 0%,#f7e8ef 100%);
+padding:88px 24px 72px;text-align:center;
+}
+.hero h1{font-size:30px;letter-spacing:.08em;margin-bottom:20px;}
+.hero.sub{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+font-size:17px;line-height:2.1;margin-bottom:22px;
+}
+.hero.intro{font-size:13px;color:#4b5563;line-height:2.2;}
+.hero.invite-line{
+display:inline-block;margin-top:26px;padding:8px 22px;
+border:1px solid var(--gold);border-radius:999px;
+font-size:12px;letter-spacing:.12em;color:var(--ink);background:rgba(255,255,255,.55);
+line-height:1.9;
+}
+
+h2{font-size:22px;letter-spacing:.06em;margin-bottom:34px;}
+
+.why{
+background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:28px 24px;text-align:center;
+box-shadow:0 2px 10px rgba(28,36,56,.04);
+}
+.why p{font-size:13px;color:#4b5563;line-height:2.1;}
+
+.art{
+background:#fff;border:1px solid var(--line);border-radius:14px;
+padding:22px 22px 18px;margin-bottom:14px;
+box-shadow:0 2px 10px rgba(28,36,56,.04);
+}
+.art h3{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+font-size:16px;margin-bottom:6px;
+}
+.art p{font-size:13px;color:#4b5563;line-height:1.9;}
+
+.note{text-align:center;font-size:12px;color:var(--muted);margin:-18px 0 26px;}
+.total{text-align:center;font-size:12px;letter-spacing:.25em;color:var(--muted);margin-bottom:30px;}
+.chapter{border-top:1px solid var(--line);padding:20px 4px;}
+.chapter:last-of-type{border-bottom:1px solid var(--line);}
+.chapter.rn{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+color:var(--accent);font-size:13px;letter-spacing:.15em;
+}
+.chapter h3{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+font-size:16px;margin:2px 0 6px;
+}
+.chapter p{font-size:13px;color:#4b5563;line-height:1.9;}
+
+.qa{border-top:1px solid var(--line);padding:20px 4px;}
+.qa:last-of-type{border-bottom:1px solid var(--line);}
+.qa.q{font-weight:700;font-size:14px;margin-bottom:6px;}
+.qa.a{font-size:13px;color:#4b5563;line-height:1.9;}
+
+.final{
+background:linear-gradient(160deg,#e9e6f7 0%,#f7e8ef 100%);
+border-radius:18px;padding:52px 24px 44px;text-align:center;margin:72px 0 0;
+}
+.final.big{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+font-size:20px;line-height:2;margin-bottom:30px;
+}
+.cta{
+display:inline-block;background:var(--green);color:#fff;text-decoration:none;
+font-weight:700;font-size:15px;padding:15px 44px;border-radius:999px;
+}
+.final.cta-note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.9;}
+
+footer{text-align:center;padding:44px 0 40px;font-size:12px;color:var(--muted);}
+footer a{color:var(--muted);margin:0 10px;}
+footer.logo{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+letter-spacing:.3em;margin-top:16px;color:var(--ink);font-size:13px;
+}
+.modal{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);
+align-items:center;justify-content:center;padding:20px;z-index:50;
+}
+.modal.open{display:flex;}
+.modal-inner{
+background:#fff;border-radius:14px;max-width:520px;max-height:80vh;overflow:auto;
+padding:26px;font-size:13px;color:#4b5563;line-height:1.9;
+}
+.modal-inner h3{color:var(--ink);margin-bottom:12px;font-size:15px;}
+.modal-close{text-align:center;margin-top:18px;}
+.modal-close button{
+background:var(--ink);color:#fff;border:none;padding:9px 30px;
+border-radius:999px;cursor:pointer;font-size:13px;
+}
+
+/* ▼ 招待パスワードの扉 */
+.gate{
+position:fixed;inset:0;z-index:200;
+background:linear-gradient(160deg,#e9e6f7 0%,#f7e8ef 100%);
+display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.gate.hide{display:none;}
+.gate-card{
+background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;
+max-width:420px;width:100%;padding:44px 30px 36px;text-align:center;
+box-shadow:0 8px 30px rgba(28,36,56,.08);
+}
+.gate-card.logo{
+font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+font-size:24px;letter-spacing:.3em;margin-bottom:6px;
+}
+.gate-card.logo-sub{font-size:10px;letter-spacing:.4em;color:var(--muted);margin-bottom:26px;}
+.gate-card p{font-size:13px;color:#4b5563;line-height:2.1;margin-bottom:22px;}
+.gate-card input{
+width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;
+padding:13px 14px;font-size:16px;font-family:inherit;color:var(--ink);
+text-align:center;letter-spacing:.08em;margin-bottom:14px;
+}
+.gate-card button{
+width:100%;background:var(--ink);color:#fff;border:none;cursor:pointer;
+font-weight:700;font-size:15px;padding:14px;border-radius:999px;font-family:inherit;
+}
+.gate-error{display:none;color:#c0392b;font-size:12px;margin-top:14px;line-height:1.8;}
+.gate-note{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.9;}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+<div class="gate-card">
+<p class="logo">星詠式</p>
+<p class="logo-sub">HOSHIYOMI STYLE</p>
+<p>この鑑定は、いま招待制で受け付けています。<br>表では募集していません。<br>お持ちのパスワードを入力してください。</p>
+<input type="text" id="gate-input" placeholder="パスワード" autocomplete="off">
+<button id="gate-btn" type="button">扉を開く</button>
+<p class="gate-error" id="gate-error">パスワードが違うようです。<br>お手元のパスワードをご確認ください。</p>
+<p class="gate-note">パスワードは、ご紹介者または<br>かほの投稿でお知らせしています。</p>
+</div>
+</div>
+
+<div class="hero">
+<p class="label">Hoshiyomi Style</p>
+<h1>星詠式<br>2027年 統合鑑定</h1>
+<p class="sub">7つの占術が映し出す、<br>あなたの2027年の設計図。</p>
+<p class="intro">生まれた日、生まれた時間、<br>生まれた場所、そして名前。<br>すべてに刻まれた意味を読み解きます。</p>
+<p class="invite-line">いまは招待制で受け付けています。表では募集していません。</p>
+</div>
+
+<div class="wrap">
+
+<section>
+<p class="label">Invitation Only</p>
+<h2>なぜ招待制なのか</h2>
+<div class="why">
+<p>星詠式の無料鑑定は、1人ずつ目で読んでお届けしています。<br>だから、1か月に受けられるのは30名まで。<br>今月分の枠が埋まり次第、受付は翌月に回ります。</p>
+</div>
+</section>
+
+<section>
+<p class="label">Seven Arts</p>
+<h2>7つの占術</h2>
+
+<div class="art">
+<h3>西洋占星術</h3>
+<p>生まれた瞬間に空にあった星の配置図（ホロスコープ）から、あなたの個性や巡り合わせを読みます。太陽星座だけでなく、月や各惑星の位置まで含めて立体的に鑑定します。</p>
+</div>
+<div class="art">
+<h3>四柱推命</h3>
+<p>生まれた年・月・日・時間の4つの柱から運命のバランスを割り出し、持って生まれた性質や、人生の追い風・向かい風の時期を見ていきます。</p>
+</div>
+<div class="art">
+<h3>カバラ数秘術</h3>
+<p>生年月日の数字を一定の法則で読み替え、あなたが今世で担う役割や、繰り返し現れるテーマを数字の側から照らし出します。</p>
+</div>
+<div class="art">
+<h3>九星気学</h3>
+<p>生まれ年の星回りから気質や相性を捉え、年ごとの運気の波や、動くのに向いた時期・方角の傾向を把握します。</p>
+</div>
+<div class="art">
+<h3>ヒューマンデザイン</h3>
+<p>占星術や易経など複数の体系を組み合わせて生まれた現代的な手法で、あなたのエネルギーの使い方や、迷ったときの決め方のクセを明らかにします。</p>
+</div>
+<div class="art">
+<h3>姓名判断</h3>
+<p>お名前の画数が持つ意味を五格に分けて読み解き、社会の中で果たす役割や、人との関わり方の傾向を見ていきます。</p>
+</div>
+<div class="art">
+<h3>統合鑑定</h3>
+<p>上の6つをバラバラに見るのではなく、重なり合う部分と食い違う部分の両方を検討することで、一つの占術だけでは届かない、あなた自身の全体像に迫ります。</p>
+</div>
+
+<div class="final" style="margin:56px 0 8px;">
+<p class="big">あなたの2027年の設計図を<br>読み解いてみませんか？</p>
+<a class="cta js-line" href="#">無料鑑定を受ける</a>
+<p class="cta-note">※ LINEの友だち追加後、<br>無料鑑定フォームが届きます<br>※ フォームでは招待パスワード<span class="my-code"></span>をご入力ください</p>
+</div>
+</section>
+
+<section>
+<p class="label">Paid Reading / Contents</p>
+<h2>本鑑定書で読み解く6つの章</h2>
+<p class="note">※ 完全版（有料鑑定）の構成です。</p>
+<p class="total">TOTAL 約 3,500 〜 4,500 文字</p>
+
+<div class="chapter">
+<p class="rn">I</p>
+<h3>2027年の全体観</h3>
+<p>鑑定の入り口。2027年のあなたを取り巻く全体の流れと、これから紐解いていくテーマを示します。</p>
+</div>
+<div class="chapter">
+<p class="rn">II</p>
+<h3>あなたの本質と取扱説明書</h3>
+<p>7つの占術を統合し、性格・才能・本質を読み解きます。「自分の取扱説明書」となる章です。</p>
+</div>
+<div class="chapter">
+<p class="rn">III</p>
+<h3>金運・恋愛運・仕事運の精密分析</h3>
+<p>2027年に一番気になっているテーマを中心に、金運・恋愛運・仕事運を占術横断で掘り下げます。</p>
+</div>
+<div class="chapter">
+<p class="rn">IV</p>
+<h3>2027年の時間軸</h3>
+<p>四柱推命と九星気学から、2027年が人生のどの章にあたるのか、月別の波の見通しを読み解きます。</p>
+</div>
+<div class="chapter">
+<p class="rn">V</p>
+<h3>年末年始＆一年間の開運処方箋</h3>
+<p>年末年始に整えておくべき行動と、2027年のタイミングごとに取るべき具体的なアクションをお届けします。</p>
+</div>
+<div class="chapter">
+<p class="rn">VI</p>
+<h3>まとめ</h3>
+<p>鑑定全体を通して見えた、あなたへの最後のメッセージ。背中をそっと押すための言葉です。</p>
+</div>
+</section>
+
+<section>
+<p class="label">FAQ</p>
+<h2>よくある質問</h2>
+
+<div class="qa">
+<p class="q">Q. 鑑定結果はどのくらいで届きますか？</p>
+<p class="a">通常、数分〜24時間以内にLINEでお届けします。年末年始の混雑時は、少しお時間をいただく場合があります。</p>
+</div>
+<div class="qa">
+<p class="q">Q. 出生時間がわからなくても鑑定できますか？</p>
+<p class="a">はい、可能です。出生時間がわからない場合は正午12:00を基準に概算し、他の占術と照合して鑑定いたします。</p>
+</div>
+<div class="qa">
+<p class="q">Q. 有料鑑定は無料鑑定を受けてからでないと申し込めませんか？</p>
+<p class="a">はい。まず無料鑑定で基本情報をお預かりし、その情報をもとに完全版をお届けする流れとなっております。</p>
+</div>
+<div class="qa">
+<p class="q">Q. 鑑定書は何度でも見られますか？</p>
+<p class="a">LINEでお届けするため、トーク履歴からいつでも見返せます。</p>
+</div>
+</section>
+
+<div class="final">
+<p class="big">あなたの2027年の設計図を<br>読み解いてみませんか？</p>
+<a class="cta js-line" href="#">無料鑑定を受ける</a>
+<p class="cta-note">※ LINEの友だち追加後、<br>無料鑑定フォームが届きます<br>※ フォームでは招待パスワード<span class="my-code"></span>をご入力ください</p>
+</div>
+
+<footer>
+<p>
+<a href="#" id="open-privacy">プライバシーポリシー</a>
+<a href="#" id="open-tokusho">特定商取引法に基づく表記</a>
+</p>
+<p class="logo">星詠式 — HOSHIYOMI STYLE</p>
+</footer>
+</div>
+
+<div class="modal" id="modal-privacy">
+<div class="modal-inner">
+<h3>プライバシーポリシー</h3>
+<p>当サービスでは、鑑定に必要な範囲で個人情報をお預かりし、鑑定結果のお届け以外の目的には使用いたしません。第三者への提供は、法令に基づく場合を除き行いません。</p>
+<div class="modal-close"><button data-close>閉じる</button></div>
+</div>
+</div>
+
+<div class="modal" id="modal-tokusho">
+<div class="modal-inner">
+<h3>特定商取引法に基づく表記</h3>
+<table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.8;">
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">販売事業者</th><td style="padding:6px 0;">星詠式</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">運営責任者</th><td style="padding:6px 0;"></td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">所在地</th><td style="padding:6px 0;">ご請求いただければ遅滞なく開示いたします</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">電話番号</th><td style="padding:6px 0;">ご請求いただければ遅滞なく開示いたします</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">販売価格</th><td style="padding:6px 0;">各鑑定のご案内ページに表示いたします</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">お支払い方法</th><td style="padding:6px 0;">クレジットカードほか、販売ページに表示する方法</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">商品の引渡時期</th><td style="padding:6px 0;">お支払い完了後、3日以内を目安にLINEでお届けします</td></tr>
+<tr><th style="text-align:left;padding:6px 8px 6px 0;white-space:nowrap;vertical-align:top;">返品・返金</th><td style="padding:6px 0;">デジタルコンテンツの性質上、納品後の返品・返金はお受けできません</td></tr>
+</table>
+<div class="modal-close"><button data-close>閉じる</button></div>
+</div>
+</div>
+
+<script>
+// ▼ 公式LINEのURLをここに設定すると、CTAボタンへ反映されます
+const LINE_URL = "https://line.me/R/ti/p/@848cxynm";
+document.querySelectorAll(".js-line").forEach(function(a){ a.href = LINE_URL;});
+
+function bindModal(openId, modalId){
+var open = document.getElementById(openId);
+var modal = document.getElementById(modalId);
+if(!open ||!modal) return;
+open.addEventListener("click", function(e){ e.preventDefault(); modal.classList.add("open");});
+modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open");});
+modal.querySelectorAll("[data-close]").forEach(function(b){
+b.addEventListener("click", function(){ modal.classList.remove("open");});
+});
+}
+bindModal("open-privacy", "modal-privacy");
+bindModal("open-tokusho", "modal-tokusho");
+
+// ▼ 招待パスワードの扉
+// 受け付けるパスワード：固定コード「KAHO」と、紹介コード（呼び名-数字2桁以上。例：かほ-01）
+var INVITE_KEY = "hoshiyomi_invite_code";
+function validCode(c){
+if(!c) return false;
+var t = String(c).trim();
+if(t.toUpperCase() === "KAHO") return true;
+return /^[^\s\-]{1,24}-\d{2,}$/.test(t);
+}
+function unlock(code){
+try{ localStorage.setItem(INVITE_KEY, code);}catch(e){}
+document.querySelectorAll(".my-code").forEach(function(el){ el.textContent = "「" + code + "」";});
+document.getElementById("gate").classList.add("hide");
+document.body.classList.remove("locked");
+}
+(function(){
+var qs = new URLSearchParams(location.search).get("code");
+if(qs && validCode(qs)){ unlock(qs.trim()); return;}
+var saved = null;
+try{ saved = localStorage.getItem(INVITE_KEY);}catch(e){}
+if(saved && validCode(saved)){ unlock(saved); return;}
+var input = document.getElementById("gate-input");
+var btn = document.getElementById("gate-btn");
+var err = document.getElementById("gate-error");
+function tryOpen(){
+var v = input.value.trim();
+if(validCode(v)){ unlock(v);}
+else{ err.style.display = "block";}
+}
+btn.addEventListener("click", tryOpen);
+input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ tryOpen();}});
+input.focus();
+})();
+</script>
+</body>
+</html>

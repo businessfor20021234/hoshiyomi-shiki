@@ -72,6 +72,12 @@
       </div>
 
       <div class="field">
+        <label>招待パスワード（お持ちの方）</label>
+        <input type="text" name="invite_code" id="invite-code" placeholder="例：KAHO">
+        <p class="hint">※ 招待制ページからお越しの方は、パスワードをそのままご入力ください</p>
+      </div>
+
+      <div class="field">
         <label>生年月日<span class="req">*必須</span></label>
         <div style="display:flex;gap:8px;">
           <select id="bd-year" style="flex:1.3;"><option value="">年</option></select>
@@ -162,6 +168,18 @@
       }
     }).catch(function(){ /* LINE外やエラー時は連携なしでそのまま送信できる */ });
   }
+
+  // 招待パスワード：URLパラメータ（?code=）または招待制LPで保存した値を自動入力
+  (function(){
+    var el = document.getElementById("invite-code");
+    if(!el) return;
+    var qs = new URLSearchParams(location.search).get("code");
+    if(qs){ el.value = qs; return; }
+    try{
+      var saved = localStorage.getItem("hoshiyomi_invite_code");
+      if(saved) el.value = saved;
+    }catch(e){}
+  })();
 
   var unknownBox = document.getElementById("birthtime-unknown");
   var timeInput = document.getElementById("birthtime");
